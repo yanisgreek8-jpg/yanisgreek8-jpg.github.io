@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Иван — демо-проекты: живые примеры работ</title>
+  <meta name="description" content="Живые демо-проекты: сайты с квиз-калькуляторами, Telegram-боты, автоматизации. Всё кликабельно — открывайте и пробуйте.">
+
+  <meta property="og:title" content="Иван — демо-проекты">
+  <meta property="og:description" content="Живые примеры работ: кликайте и пробуйте сами.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ink': '#0A0A0A',
+            'ink-soft': '#141414',
+            'ink-card': '#181818',
+            'emerald-deep': '#1F4D3F',
+            'emerald-bright': '#2E7D5B',
+            'emerald-glow': '#4CAF82',
+            'paper': '#FAFAF7',
+            'paper-dim': '#B8B8B2',
+          },
+          fontFamily: {
+            'display': ['Unbounded', 'system-ui', 'sans-serif'],
+            'body': ['Manrope', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: { 'container': '1280px' }
+        }
+      }
+    }
+  </script>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231F4D3F'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='%23FAFAF7' font-family='sans-serif' font-weight='bold'>И</text></svg>">
+
+  <style>
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      background: #0A0A0A;
+      color: #FAFAF7;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: 'Unbounded', system-ui, sans-serif; font-weight: 500; line-height: 1.15; word-break: keep-all; }
+    .text-balance { text-wrap: balance; }
+    * { transition: color .2s, background-color .2s, border-color .2s, opacity .2s, transform .2s, box-shadow .2s; }
+
+    .btn-primary { background: #2E7D5B; color: #FAFAF7; }
+    .btn-primary:hover { background: #1F4D3F; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(46,125,91,.35); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .demo-card:hover { transform: translateY(-4px); border-color: rgba(76,175,130,.4); }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(76,175,130,.35);
+      color: #4CAF82;
+    }
+
+    .soon {
+      border: 1px dashed rgba(250,250,247,.18);
+    }
+
+    .num-marker {
+      font-family: 'Unbounded', sans-serif;
+      color: #2E7D5B;
+      font-size: 13px;
+      letter-spacing: .1em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ХЕДЕР -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-ink/85 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-container mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+      <a href="../" class="font-display text-sm tracking-wide">ИВАН<span class="text-emerald-glow">.</span></a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-paper-dim">
+        <a href="../" class="hover:text-paper">Портфолио</a>
+        <a href="#" class="text-paper">Демо-проекты</a>
+      </nav>
+      <a href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" class="btn-primary text-sm font-semibold px-5 py-2.5 rounded-full">Написать в Telegram</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="pt-36 pb-16 md:pt-44 md:pb-20 relative overflow-hidden">
+      <div aria-hidden="true" class="absolute -top-40 -right-40 w-[480px] h-[480px] rounded-full opacity-20"
+           style="background: radial-gradient(circle, #1F4D3F 0%, transparent 70%);"></div>
+      <div class="max-w-container mx-auto px-6 lg:px-12 relative">
+        <p class="num-marker uppercase mb-5">Живые примеры работ</p>
+        <h1 class="text-3xl md:text-5xl max-w-3xl text-balance">Не скриншоты — работающие инструменты. Кликайте и пробуйте</h1>
+        <p class="mt-6 text-lg text-paper-dim max-w-2xl leading-relaxed">Каждое демо здесь можно открыть, потыкать и сломать (не получится). Так будет выглядеть и ваш проект — только под вашу нишу и ваши задачи.</p>
+      </div>
+    </section>
+
+    <!-- ДЕМО -->
+    <section class="pb-24 md:pb-32">
+      <div class="max-w-container mx-auto px-6 lg:px-12">
+        <div class="grid md:grid-cols-2 gap-6">
+
+          <!-- АкваМастер -->
+          <a href="../akvamaster/" class="reveal demo-card block bg-ink-card border border-white/10 rounded-xl p-8 md:p-10">
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="tag">Лендинг</span>
+              <span class="tag">Квиз-калькулятор</span>
+              <span class="tag">Заявки → Telegram</span>
+            </div>
+            <h2 class="text-xl md:text-2xl">АкваМастер — бурение скважин</h2>
+            <p class="mt-4 text-paper-dim leading-relaxed">Продающий лендинг с квизом из 4 шагов: посетитель отвечает на вопросы и видит предварительную цену, а заявка с его данными мгновенно уходит менеджеру в Telegram. Механика, которая превращает посетителей в лиды.</p>
+            <p class="mt-6 text-emerald-glow font-semibold text-sm">Открыть демо →</p>
+          </a>
+
+          <!-- Заготовка: бот -->
+          <div class="reveal soon rounded-xl p-8 md:p-10 flex flex-col">
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="tag">Telegram-бот</span>
+              <span class="tag">Приём заявок</span>
+            </div>
+            <h2 class="text-xl md:text-2xl text-paper-dim">Бот приёма заказов</h2>
+            <p class="mt-4 text-paper-dim/70 leading-relaxed">Живой бот: принимает заявку, подтверждает клиенту, уведомляет владельца и пишет всё в таблицу. Скоро здесь — можно будет написать боту самому.</p>
+            <p class="mt-auto pt-6 text-paper-dim/50 font-semibold text-sm">Скоро</p>
+          </div>
+
+          <!-- Заготовка: автоматизация -->
+          <div class="reveal soon rounded-xl p-8 md:p-10 flex flex-col">
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="tag">Make</span>
+              <span class="tag">Автоматизация</span>
+            </div>
+            <h2 class="text-xl md:text-2xl text-paper-dim">Связка «заявки без потерь»</h2>
+            <p class="mt-4 text-paper-dim/70 leading-relaxed">Сценарий из реального производства: форма сайта → Make → уведомление менеджеру в Telegram + запись в таблицу. Работает в бизнесе, где потерянная заявка стоит денег.</p>
+            <p class="mt-auto pt-6 text-paper-dim/50 font-semibold text-sm">Скоро</p>
+          </div>
+
+          <!-- Заготовка: ИИ -->
+          <div class="reveal soon rounded-xl p-8 md:p-10 flex flex-col">
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="tag">ИИ-ассистент</span>
+              <span class="tag">Чат-бот</span>
+            </div>
+            <h2 class="text-xl md:text-2xl text-paper-dim">ИИ-консультант для бизнеса</h2>
+            <p class="mt-4 text-paper-dim/70 leading-relaxed">Ассистент, который знает продукт, отвечает клиентам по заданным правилам и собирает контакты. Скоро здесь — живой диалог с ботом.</p>
+            <p class="mt-auto pt-6 text-paper-dim/50 font-semibold text-sm">Скоро</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 md:py-24 bg-ink-soft">
+      <div class="max-w-container mx-auto px-6 lg:px-12 text-center">
+        <h2 class="text-2xl md:text-4xl text-balance reveal">Хотите такое же — под вашу нишу?</h2>
+        <p class="mt-5 text-paper-dim max-w-xl mx-auto reveal">Опишите бизнес в двух предложениях — скажу, что можно собрать, сколько это стоит и когда будет готово.</p>
+        <div class="mt-8 reveal">
+          <a href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" class="btn-primary inline-block font-semibold px-9 py-4 rounded-full">Обсудить задачу</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="border-t border-white/5 py-10">
+    <div class="max-w-container mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-paper-dim/60">
+      <p>© 2026 Иван — автоматизация для бизнеса</p>
+      <a href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" class="hover:text-paper underline">Telegram</a>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
